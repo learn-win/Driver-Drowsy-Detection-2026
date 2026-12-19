@@ -169,9 +169,8 @@ To evaluate embedded feasibility beyond desktop GPU training, the trained PyTorc
 | Deployment Variant | Runtime | Quantization | Reported Accuracy | Status |
 | :--- | :--- | :---: | :---: | :--- |
 | **PyTorch Baseline (Desktop/GPU)** | PyTorch (FP32) | None | **61.40%** | Evaluated on 5-Fold Stratified Group K-Fold |
-| **Edge Deployment Benchmark** | ONNX Runtime on Raspberry Pi | Quantized ONNX | **~58%** | Baseline edge benchmark (~3.4% drop after quantization) |
 
-> **Research Note:** Retaining ~58% accuracy on Raspberry Pi ONNX inference compared to the 61.40% FP32 baseline represents a modest quantization drop (~3.4 percentage points), indicating that the primary performance bottleneck lies in cross-subject generalization rather than edge quantization loss. Future edge experiments will log per-operator quantization sensitivity, model footprint (MB), and inference latency (FPS).
+> **Research Note:** Future edge experiments on the Raspberry Pi ONNX Runtime deployment will log per-operator quantization sensitivity, model footprint (MB), and real-time inference latency (FPS).
 
 ---
 
