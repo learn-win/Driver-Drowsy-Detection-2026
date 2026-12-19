@@ -96,7 +96,7 @@ Each frame is processed with the `dlib` **68-point facial landmark predictor** t
 
 2. **Mouth Aspect Ratio (MAR)** — measures vertical mouth opening relative to horizontal mouth width to differentiate normal speech from sustained yawning across consecutive frames.
 
-3. **Head Tilt (Pose Angle)** — computes the roll angle in degrees from the line connecting the left and right eye centers ($\theta = \operatorname{atan2}(\Delta y, \Delta x) \times \frac{180}{\pi}$), helping capture head-drop events associated with drowsiness.
+3. **Head Tilt (Pose Angle)** — computes the roll angle in degrees from the line connecting the left and right eye centers ($\theta = \mathrm{atan2}(\Delta y, \Delta x) \times \frac{180}{\pi}$), helping capture head-drop events associated with drowsiness.
 
 4. **PERCLOS (Percentage of Eye Closure)** — tracks the rolling proportion of recent frames in which the driver's EAR falls below a critical closure threshold (typically `0.25`).
 
