@@ -170,8 +170,6 @@ To evaluate embedded feasibility beyond desktop GPU training, the trained PyTorc
 | :--- | :--- | :---: | :---: | :--- |
 | **PyTorch Baseline (Desktop/GPU)** | PyTorch (FP32) | None | **61.40%** | Evaluated on 5-Fold Stratified Group K-Fold |
 
-> **Research Note:** Future edge experiments on the Raspberry Pi ONNX Runtime deployment will log per-operator quantization sensitivity, model footprint (MB), and real-time inference latency (FPS).
-
 ---
 
 ## 8. Results, Learning Curves & Confusion Matrix
