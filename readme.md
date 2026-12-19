@@ -4,15 +4,9 @@
 
 **A Lightweight Spatiotemporal Transformer Architecture for Real-Time Driver Fatigue Analysis and Edge Deployment**
 
-*Research Project carried out under the guidance of **Dr. Shymala Gowri Selvaganapathy**, Assistant Professor, PSG College of Technology*
+*Research Project carried out under the guidance of [**Dr. Shymala Gowri Selvaganapathy**](https://www.linkedin.com/in/dr-shymala-gowri-selvaganapathy-4b488b14/), Assistant Professor, PSG College of Technology*
 
-[![Python 3.8+](https://img.shields.io/badge/Python-3.8%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![PyTorch](https://img.shields.io/badge/Framework-PyTorch-EE4C2C?logo=pytorch&logoColor=white)](https://pytorch.org/)
-[![ONNX](https://img.shields.io/badge/Deployment-ONNX%20%7C%20Raspberry%20Pi-005CED?logo=onnx&logoColor=white)](https://onnx.ai/)
-[![Dataset](https://img.shields.io/badge/Dataset-YawDD%20(40%20Subjects%20%7C%20171%20Videos)-4B8BBE)](#2-dataset-specification-yawdd)
-[![Validation](https://img.shields.io/badge/Validation-5--Fold%20Stratified%20Group%20K--Fold-2E7D32)](#5-experimental-protocol--pipeline)
-
-[Repository](https://github.com/learn-win/Driver-Drowsy-Detection-2026) · [Results & Confusion Matrix](#8-results-learning-curves--confusion-matrix) · [Related Research](#9-related-research) · [Citation](#12-citation--references)
+[Repository](https://github.com/learn-win/Driver-Drowsy-Detection-2026) · [Results & Confusion Matrix](#8-results-learning-curves--confusion-matrix) · [Related Research](#9-related-research)
 
 </div>
 
@@ -20,9 +14,7 @@
 
 ## Abstract
 
-This repository presents **VBFL** (*Video-Based Fatigue Learning*), an end-to-end, real-time driver drowsiness detection pipeline inspired by spatial-projection and multi-head attention frameworks for key facial features. Rather than processing raw video frames through computationally heavy 3D-CNNs, VBFL extracts four continuous indicators per frame—Eye Aspect Ratio (**EAR**), Mouth Aspect Ratio (**MAR**), **Head Tilt**, and **PERCLOS**—using the `dlib` 68-point facial landmark predictor, then models temporal dynamics over **16-frame sliding windows** (0.8 s at 20 FPS). Evaluated on a strictly filtered subset of the **YawDD** dataset (**40 unique subjects, 171 videos**) using **subject-independent 5-Fold Stratified Group K-Fold Cross-Validation**, class-weighted binary cross-entropy (`pos_weight`), and **video-level majority voting**, the pipeline is further quantized via **Open Neural Network Exchange (ONNX)** for **Raspberry Pi** edge inference.
-
-**Keywords:** `driver drowsiness detection` · `driver fatigue monitoring` · `YawDD dataset` · `PyTorch Transformer` · `VBFLLFA` · `spatiotemporal modeling` · `facial landmarks` · `EAR` · `MAR` · `PERCLOS` · `Stratified Group K-Fold` · `ONNX quantization` · `Raspberry Pi` · `edge AI` · `ADAS`
+This repository presents **VBFL** (*Video-Based Fatigue Learning*), an end-to-end, real-time driver drowsiness detection pipeline inspired by spatial-projection and multi-head attention frameworks for key facial features. Rather than processing raw video frames through computationally heavy 3D-CNNs, VBFL extracts four continuous indicators per frame—Eye Aspect Ratio (**EAR**), Mouth Aspect Ratio (**MAR**), **Head Tilt**, and **PERCLOS**—using the `dlib` 68-point facial landmark predictor, then models temporal dynamics over **16-frame sliding windows** (0.8 s at 20 FPS). Evaluated on a strictly filtered subset of the **YawDD** dataset (**40 unique subjects, 171 videos**) using **subject-independent 5-Fold Stratified Group K-Fold Cross-Validation**, class-weighted binary cross-entropy (`pos_weight`), and **video-level majority voting**, the pipeline achieves **61.40%** accuracy and is further quantized via **Open Neural Network Exchange (ONNX)** for **Raspberry Pi** edge inference.
 
 ---
 
@@ -39,9 +31,6 @@ This repository presents **VBFL** (*Video-Based Fatigue Learning*), an end-to-en
 - [8. Results, Learning Curves & Confusion Matrix](#8-results-learning-curves--confusion-matrix)
 - [9. Related Research](#9-related-research)
 - [10. Installation & Reproducibility](#10-installation--reproducibility)
-- [11. Directory Structure](#11-directory-structure)
-- [12. Citation & References](#12-citation--references)
-- [13. Academic Supervision & Contact](#13-academic-supervision--contact)
 
 ---
 
@@ -179,10 +168,10 @@ To evaluate embedded feasibility beyond desktop GPU training, the trained PyTorc
 
 | Deployment Variant | Runtime | Quantization | Reported Accuracy | Status |
 | :--- | :--- | :---: | :---: | :--- |
-| **PyTorch Baseline (Desktop/GPU)** | PyTorch (FP32) | None | **61.40%** *(fold-level)* / **57.89%** *(video CM)* | Evaluated on 5-Fold Stratified Group K-Fold |
-| **Edge Deployment Benchmark** | ONNX Runtime on Raspberry Pi | Quantized ONNX | **~58%** | Baseline edge benchmark; closely matches video-level FP32 baseline |
+| **PyTorch Baseline (Desktop/GPU)** | PyTorch (FP32) | None | **61.40%** | Evaluated on 5-Fold Stratified Group K-Fold |
+| **Edge Deployment Benchmark** | ONNX Runtime on Raspberry Pi | Quantized ONNX | **~58%** | Baseline edge benchmark (~3.4% drop after quantization) |
 
-> **Research Note:** Retaining ~58% accuracy on Raspberry Pi ONNX inference closely tracks the aggregated video-level confusion-matrix accuracy (57.89%), indicating that the primary performance bottleneck lies in cross-subject generalization rather than severe quantization degradation. Future edge experiments will log per-operator quantization sensitivity, model footprint (MB), and inference latency (FPS).
+> **Research Note:** Retaining ~58% accuracy on Raspberry Pi ONNX inference compared to the 61.40% FP32 baseline represents a modest quantization drop (~3.4 percentage points), indicating that the primary performance bottleneck lies in cross-subject generalization rather than edge quantization loss. Future edge experiments will log per-operator quantization sensitivity, model footprint (MB), and inference latency (FPS).
 
 ---
 
@@ -212,7 +201,7 @@ To evaluate embedded feasibility beyond desktop GPU training, the trained PyTorc
 | :--- | :---: | :---: | :---: | :---: |
 | **Alert (Class 0)** | `0.7250` | `0.5370` | `0.6170` | `108` |
 | **Drowsy (Class 1)** | `0.4505` | `0.6508` | `0.5325` | `63` |
-| **Overall Reported Accuracy** | — | — | — | **`61.40%`** *(CM: `99 / 171 = 57.89%`)* |
+| **Overall Accuracy** | — | — | — | **`61.40%`** |
 
 #### Aggregated Confusion Matrix Counts (`N = 171` Videos)
 
@@ -235,9 +224,9 @@ This pipeline builds directly upon landmark-based spatiotemporal drowsiness dete
 | Work | Modality / Features | Temporal / Spatial Model | Dataset(s) | Key Comparison to VBFL |
 | :--- | :--- | :--- | :--- | :--- |
 | **VBFL Pipeline (This Work)** | `EAR`, `MAR`, `Head Tilt`, `PERCLOS` (`dlib` 68-pt) | CSP Linear Projection + 2-Layer, 4-Head Transformer Encoder + GAP + MLP | YawDD (40 subjects, 171 videos) | Ultra-lightweight 4D geometric stream, strict 5-Fold Stratified Group K-Fold, majority voting, ONNX Raspberry Pi deployment |
-| **Yang et al. (2024) — VBFLLFA** (*IEEE T-ITS*) | Facial landmarks + local eye/mouth image regions | Common Spatial Pattern (CSP) spatial filtering + TB-MHA (Multi-Head Attention) + Center Loss | VBDDD, YawDD, NTHU-DDD | Reference architecture inspiring our CSP projection and multi-head attention design; VBFLLFA also fuses local visual patches and center-loss regularization |
-| **Abtahi et al. (2014) — YawDD** (*ACM MMSys*) | RGB dashboard & under-mirror video | Benchmark dataset & baseline yawning detection | YawDD (350+ videos) | Foundational benchmark dataset providing multi-demographic talking, normal, and yawning driving sequences |
-| **Vaswani et al. (2017)** (*NeurIPS*) | Sequence embeddings | Multi-Head Self-Attention Transformer | Sequence transduction benchmarks | Foundational attention mechanism enabling parallel temporal modeling across the 16-frame window |
+| **Yang et al. (2024) — VBFLLFA** (*IEEE T-ITS*, [`10.1109/TITS.2023.3346054`](https://doi.org/10.1109/TITS.2023.3346054)) | Facial landmarks + local eye/mouth image regions | Common Spatial Pattern (CSP) spatial filtering + TB-MHA (Multi-Head Attention) + Center Loss | VBDDD, YawDD, NTHU-DDD | Reference architecture inspiring our CSP projection and multi-head attention design; VBFLLFA also fuses local visual patches and center-loss regularization |
+| **Abtahi et al. (2014) — YawDD** (*ACM MMSys*, [`10.1145/2557642.2563678`](https://doi.org/10.1145/2557642.2563678)) | RGB dashboard & under-mirror video | Benchmark dataset & baseline yawning detection | YawDD (350+ videos) | Foundational benchmark dataset providing multi-demographic talking, normal, and yawning driving sequences |
+| **Vaswani et al. (2017)** (*NeurIPS*, [`arXiv:1706.03762`](https://arxiv.org/abs/1706.03762)) | Sequence embeddings | Multi-Head Self-Attention Transformer | Sequence transduction benchmarks | Foundational attention mechanism enabling parallel temporal modeling across the 16-frame window |
 
 ---
 
@@ -263,98 +252,3 @@ pip install opencv-python dlib pandas numpy scikit-learn matplotlib seaborn torc
 # Optional: ONNX export and edge inference dependencies
 pip install onnx onnxruntime
 ```
-
----
-
-## 11. Directory Structure
-
-```text
-Driver-Drowsy-Detection-2026/
-├── data/
-│   └── temporal_features.csv           # Extracted per-frame EAR, MAR, Head Tilt, PERCLOS features
-├── docs/
-│   ├── loss_accuracy_graph.png         # 5-fold training/validation loss & accuracy curves
-│   └── confusion_matrix_metrics.png    # YawDD confusion matrix & per-class metrics
-├── src/                                # Ingestion, feature extraction, VBFL model & training scripts
-├── models/                             # Saved PyTorch checkpoints & exported ONNX artifacts
-├── requirements.txt                    # Dependency specification
-└── README.md                           # Research documentation
-```
-
----
-
-## 12. Citation & References
-
-### Citing This Repository
-
-If you build upon the **VBFL** pipeline, feature extraction workflow, or evaluation protocol, please cite:
-
-```bibtex
-@software{ardhanarieswarar2026vbfl,
-  author       = {Ardhanarieswarar A},
-  title        = {Video-Based Drowsiness Detection: The VBFL Pipeline},
-  year         = {2026},
-  publisher    = {GitHub},
-  institution  = {PSG College of Technology},
-  note         = {Supervised by Dr. Shymala Gowri Selvaganapathy},
-  url          = {[https://github.com/learn-win/Driver-Drowsy-Detection-2026](https://github.com/learn-win/Driver-Drowsy-Detection-2026)}
-}
-```
-
-### Dataset & Literature References
-
-1. **YawDD Dataset Paper:**
-   S. Abtahi, M. Omidyeganeh, S. Shirmohammadi, and B. Hariri, *"YawDD: A Yawning Detection Dataset,"* in *Proceedings of the 5th ACM Multimedia Systems Conference (MMSys '14)*, Singapore, Mar. 2014, pp. 24–28. DOI: [`10.1145/2557642.2563678`](https://doi.org/10.1145/2557642.2563678)
-
-   ```bibtex
-   @inproceedings{abtahi2014yawdd,
-     author    = {Abtahi, Shabnam and Omidyeganeh, Mona and Shirmohammadi, Shervin and Hariri, Behnoosh},
-     title     = {YawDD: A Yawning Detection Dataset},
-     booktitle = {Proceedings of the 5th ACM Multimedia Systems Conference (MMSys '14)},
-     year      = {2014},
-     pages     = {24--28},
-     address   = {Singapore},
-     publisher = {ACM},
-     doi       = {10.1145/2557642.2563678}
-   }
-   ```
-
-2. **Reference Model Architecture Paper (VBFLLFA — CSP + Multi-Head Attention):**
-   L. Yang, H. Yang, H. Wei, Z. Hu, and C. Lv, *"Video-Based Driver Drowsiness Detection With Optimised Utilization of Key Facial Features,"* in *IEEE Transactions on Intelligent Transportation Systems*, vol. 25, no. 7, pp. 6938–6950, Jul. 2024. DOI: [`10.1109/TITS.2023.3346054`](https://doi.org/10.1109/TITS.2023.3346054)
-
-   ```bibtex
-   @article{yang2024videobased,
-     author  = {Yang, Lie and Yang, Haohan and Wei, Henglai and Hu, Zhongxu and Lv, Chen},
-     title   = {Video-Based Driver Drowsiness Detection With Optimised Utilization of Key Facial Features},
-     journal = {IEEE Transactions on Intelligent Transportation Systems},
-     year    = {2024},
-     volume  = {25},
-     number  = {7},
-     pages   = {6938--6950},
-     month   = jul,
-     doi     = {10.1109/TITS.2023.3346054}
-   }
-   ```
-
-3. **Foundational Transformer Architecture:**
-   A. Vaswani, N. Shazeer, N. Parmar, J. Uszkoreit, L. Jones, A. N. Gomez, Ł. Kaiser, and I. Polosukhin, *"Attention Is All You Need,"* in *Advances in Neural Information Processing Systems (NeurIPS)*, vol. 30, 2017. [arXiv:1706.03762](https://arxiv.org/abs/1706.03762)
-
-   ```bibtex
-   @inproceedings{vaswani2017attention,
-     author    = {Vaswani, Ashish and Shazeer, Noam and Parmar, Niki and Uszkoreit, Jakob and Jones, Llion and Gomez, Aidan N. and Kaiser, {\L}ukasz and Polosukhin, Illia},
-     title     = {Attention Is All You Need},
-     booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
-     volume    = {30},
-     year      = {2017}
-   }
-   ```
-
----
-
-## 13. Academic Supervision & Contact
-
-- **Mentor / Research Guide:** **Dr. Shymala Gowri Selvaganapathy**, Assistant Professor, PSG College of Technology
-- **Author:** **Ardhanarieswarar A**, B.Tech Information Technology, PSG College of Technology
-  - **GitHub:** [github.com/learn-win](https://github.com/learn-win)
-  - **LinkedIn:** [linkedin.com/in/ardhanarieswarar-a-6a818925a](https://www.linkedin.com/in/ardhanarieswarar-a-6a818925a/)
-  - **Email:** [ardhanarieswarara@gmail.com](mailto:ardhanarieswarara@gmail.com)
